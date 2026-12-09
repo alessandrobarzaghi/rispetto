@@ -184,7 +184,7 @@ public class StudyAudio extends JFrame {
         JOptionPane.showMessageDialog(this, m, "Attenzione", JOptionPane.WARNING_MESSAGE);
     }
  
-    // ------------------------------------------------------------------ foto + OCR
+    // ------------------------------------------------------------------ apertura foto sceglie e carica l'immagine + poi avvia OCR 
     private void apriFoto() {
         JFileChooser fc = new JFileChooser();
         fc.setDialogTitle("Scegli la foto della pagina");
@@ -233,8 +233,7 @@ public class StudyAudio extends JFrame {
     }
  
     /**
-     * Prepara la foto per l'OCR: toglie le ombre (divide per lo sfondo locale), aumenta il contrasto
-     * e porta la risoluzione a un valore adatto. fattore[0] = ingrandimento applicato.
+     * Prepara la foto per l'OCR:lettura della foto , trasformazione in scala di grigi 
      */
     static BufferedImage preparaPerOcr(BufferedImage src, double[] fattore) {
         int W = src.getWidth();
@@ -364,7 +363,7 @@ public class StudyAudio extends JFrame {
         return "tesseract";
     }
 
-    /** Cerca i dati lingua OCR, inclusa l'installazione utente di StudyAudio. */
+    /** individua la cartella dei dati linguistici e verifica che contengs il modello in italiano*/
     static File trovaTessdata() {
         String env = System.getenv("TESSDATA_PREFIX");
         String[] candidati = {
@@ -385,7 +384,7 @@ public class StudyAudio extends JFrame {
         return null;
     }
  
-    /** Chiama Tesseract e legge le parole con le loro caselle (formato TSV). */
+    /** riconosce il testo della foto con tesseract e salva le parole leggibile nella loro posizione  */
     static List<Parola> ocr(BufferedImage originale) throws Exception {
         double[] fattore = {1.0};
         BufferedImage pulita;
