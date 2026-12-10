@@ -1,15 +1,10 @@
 $ErrorActionPreference = 'Stop'
-$keyFile = Join-Path $PSScriptRoot '.margine-api-key'
 $pointer = [IntPtr]::Zero
 try {
-    if (Test-Path -LiteralPath $keyFile) {
-        $env:GEMINI_API_KEY = (Get-Content -Raw -LiteralPath $keyFile).Trim()
-    } else {
-        $secureKey = Read-Host 'Inserisci la tua chiave Gemini API' -AsSecureString
-        $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
-        $env:GEMINI_API_KEY = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
-    }
-    if (-not $env:GEMINI_API_KEY) { throw 'Chiave API vuota.' }
+    $secureKey = Read-Host 'Inserisci la tua chiave Gemini API' -AsSecureString
+    if ($secureKey.Length -eq 0) { throw 'Chiave API vuota.' }
+    $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
+    $env:GEMINI_API_KEY = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
     $python = Get-Command py -ErrorAction SilentlyContinue
     if (-not $python) { $python = Get-Command python -ErrorAction SilentlyContinue }
     if (-not $python) { throw 'Python 3 non è installato o non è disponibile nel PATH.' }
